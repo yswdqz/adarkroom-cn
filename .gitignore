@@ -17,6 +17,12 @@ build/
 *.pem
 *secret*
 *credentials*
+taptap.local.properties
+
+# Godot Android Gradle build template (200MB+, generated from official export template)
+android/build/
+android/.build_version
+android/.gdignore
 
 # Local TapTap CLI working assets
 .taptap/

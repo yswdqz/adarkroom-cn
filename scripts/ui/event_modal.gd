@@ -1177,7 +1177,7 @@ func show_save_modal() -> void:
 	GameState.event_modal_open = true
 	visible = true
 
-func show_more_menu(on_restart: Callable) -> void:
+func show_more_menu(on_restart: Callable, on_privacy: Callable = Callable(), on_switch_account: Callable = Callable()) -> void:
 	_reset_combat_timers()
 	_clear_content()
 	_adjust_card_size()
@@ -1198,6 +1198,28 @@ func show_more_menu(on_restart: Callable) -> void:
 	save_btn.add_theme_font_size_override("font_size", 17)
 	save_btn.pressed.connect(func() -> void: show_save_modal())
 	_body_box.add_child(save_btn)
+
+	if on_switch_account.is_valid():
+		var switch_btn := Button.new()
+		switch_btn.text = "切换 TapTap 账号"
+		switch_btn.custom_minimum_size = Vector2(0, 48)
+		switch_btn.add_theme_font_size_override("font_size", 17)
+		switch_btn.pressed.connect(func() -> void:
+			close_modal()
+			on_switch_account.call()
+		)
+		_body_box.add_child(switch_btn)
+
+	if on_privacy.is_valid():
+		var priv_btn := Button.new()
+		priv_btn.text = "隐私政策"
+		priv_btn.custom_minimum_size = Vector2(0, 48)
+		priv_btn.add_theme_font_size_override("font_size", 17)
+		priv_btn.pressed.connect(func() -> void:
+			close_modal()
+			on_privacy.call()
+		)
+		_body_box.add_child(priv_btn)
 
 	var about_btn := Button.new()
 	about_btn.text = "关于《A DARK ROOM》"

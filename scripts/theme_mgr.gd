@@ -78,6 +78,36 @@ static func make_box(bg: Color, border: Color, bw: int = 1, radius: int = 2, pad
 	sb.content_margin_bottom = pad_v
 	return sb
 
+static func style_inverted_button(b: Button, dark: bool, pad_h: int = 12, pad_v: int = 8, radius: int = 3) -> void:
+	var c := colors(dark)
+	var bg: Color = c["active_bg"]
+	var pressed_bg := Color("#d4d4d4") if dark else Color("#2d2d2d")
+	var fg: Color = c["active_fg"]
+	b.add_theme_stylebox_override("normal", make_box(bg, c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("hover", make_box(bg, c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("pressed", make_box(pressed_bg, c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("hover_pressed", make_box(pressed_bg, c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_color_override("font_color", fg)
+	b.add_theme_color_override("font_hover_color", fg)
+	b.add_theme_color_override("font_pressed_color", fg)
+	b.add_theme_color_override("font_hover_pressed_color", fg)
+	b.add_theme_color_override("font_focus_color", fg)
+
+static func style_normal_button(b: Button, dark: bool, border_color: Color, pad_h: int = 12, pad_v: int = 8, radius: int = 3) -> void:
+	var c := colors(dark)
+	var fg: Color = c["fg"]
+	b.add_theme_stylebox_override("normal", make_box(c["panel_bg"], border_color, 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("hover", make_box(c["panel_bg"], c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("pressed", make_box(c["cooldown_fill"], c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("hover_pressed", make_box(c["cooldown_fill"], c["border"], 1, radius, pad_h, pad_v))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_color_override("font_color", fg)
+	b.add_theme_color_override("font_hover_color", fg)
+	b.add_theme_color_override("font_pressed_color", fg)
+	b.add_theme_color_override("font_hover_pressed_color", fg)
+	b.add_theme_color_override("font_focus_color", fg)
+
 static func build_theme(dark: bool) -> Theme:
 	var c := colors(dark)
 	var th := Theme.new()

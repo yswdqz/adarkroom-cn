@@ -34,7 +34,7 @@
       font-size: 15px;
     }
     main {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -44,14 +44,9 @@
     @media (max-width: 600px) {
       main { padding: 22px 18px; }
     }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      line-height: 1.35;
-      letter-spacing: 0.5px;
-    }
+    h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.35; }
     .meta {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       padding: 12px 14px;
       border-left: 3px solid var(--accent);
       background: rgba(184, 92, 27, 0.06);
@@ -60,18 +55,12 @@
     }
     .meta p { margin: 2px 0; }
     h2 {
-      margin: 28px 0 10px;
+      margin: 24px 0 10px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
       font-size: 17px;
-      line-height: 1.4;
     }
     p { margin: 10px 0; }
-    ul {
-      margin: 8px 0 12px;
-      padding-left: 20px;
-    }
-    li { margin: 6px 0; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -84,105 +73,53 @@
       text-align: left;
       vertical-align: top;
     }
-    th {
-      background: rgba(128, 128, 128, 0.08);
-      font-weight: 600;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      word-break: break-all;
-    }
+    th { background: rgba(128, 128, 128, 0.08); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; word-break: break-all; }
     a:hover { text-decoration: underline; }
-    footer {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-    }
   </style>
 </head>
 <body>
   <main>
     <h1>《A DARK ROOM》隐私政策</h1>
     <div class="meta">
-      <p><strong>应用名称：</strong>A DARK ROOM（Android 包名：<code>com.adarkroom.godot.cn</code>）</p>
+      <p><strong>应用名称：</strong>A DARK ROOM（包名：<code>com.adarkroom.godot.cn</code>）</p>
       <p><strong>开发者：</strong>斩月工作室</p>
-      <p><strong>更新日期：</strong>2026 年 12 月 7 日</p>
-      <p><strong>生效日期：</strong>2026 年 12 月 7 日</p>
+      <p><strong>更新与生效日期：</strong>2026 年 12 月 7 日</p>
     </div>
 
-    <p>欢迎游玩由<strong>斩月工作室</strong>（以下简称“我们”）发布的单机文字游戏《A DARK ROOM》（以下简称“本应用”）。我们高度重视用户的隐私与个人信息保护，并依据《中华人民共和国个人信息保护法》《中华人民共和国网络安全法》及相关法规制定本隐私政策。请在使用本应用前仔细阅读本政策。</p>
+    <h2>一、信息收集与使用</h2>
+    <p>本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，游戏进度与设置仅保存在您的设备本地。为落实国家关于未成年人网络游戏实名认证与防沉迷的相关规定，本应用接入 TapTap 登录与合规认证服务，仅在您同意本政策后启用；我们不收集、不存储您的真实姓名或身份证件信息。</p>
 
-    <h2>一、我们如何收集和使用个人信息</h2>
-    <p>本应用为纯单机文字冒险游戏，不设账号注册与登录系统，不含广告，不含应用内购买，也不连接任何开发者自建服务器。</p>
-    <ul>
-      <li><strong>不收集任何个人信息：</strong>在您使用本应用的过程中，本应用本体<strong>不会收集、存储、共享、转让或公开披露</strong>您的任何个人信息，包括但不限于姓名、手机号码、身份证件号码、位置信息、设备标识符（IMEI、OAID、Android ID、MAC 地址等）、应用列表、日志数据或游戏行为数据。</li>
-      <li><strong>本地存档说明：</strong>您的游戏进度、日夜主题偏好及音量开关设置仅保存在您设备的应用私有本地存储目录中，不会上传至任何云端服务器。</li>
-      <li><strong>手动存档备份：</strong>当您主动在游戏内使用「更多 → 存档备份」导出或导入文本存档码时，相关操作仅在您的设备本地完成，不经过任何网络传输。</li>
-    </ul>
+    <h2>二、系统权限说明</h2>
+    <p>本应用仅申请基础网络权限（<code>INTERNET</code> 访问网络、<code>ACCESS_NETWORK_STATE</code> 查看网络状态），用于在您同意本政策后完成 TapTap 登录与实名防沉迷核验。</p>
 
-    <h2>二、系统权限申请说明</h2>
-    <p>本应用 Android 安装包遵循最小必要原则，<strong>不申请任何系统敏感权限（零权限）</strong>：</p>
+    <h2>三、第三方 SDK 清单</h2>
     <table>
       <thead>
         <tr>
-          <th>权限类型</th>
-          <th>是否申请</th>
-          <th>说明</th>
+          <th>SDK 名称</th>
+          <th>提供方</th>
+          <th>用途</th>
+          <th>涉及信息</th>
+          <th>隐私政策</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>网络访问 / 网络状态</td>
-          <td>否</td>
-          <td>游戏本体纯单机运行，不主动发起任何网络请求</td>
-        </tr>
-        <tr>
-          <td>位置、相机、麦克风、通讯录、电话状态</td>
-          <td>否</td>
-          <td>本应用完全不涉及上述功能</td>
-        </tr>
-        <tr>
-          <td>外部存储读写</td>
-          <td>否</td>
-          <td>存档仅读写系统分配的应用私有目录</td>
+          <td>TapTap SDK（<code>tap-core</code>、<code>tap-login</code>、<code>tap-compliance</code>）</td>
+          <td>易玩（上海）网络科技有限公司</td>
+          <td>TapTap 账号登录、实名认证与未成年人防沉迷核验</td>
+          <td>网络状态、基础设备与系统参数、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验状态</td>
+          <td><a href="https://www.taptap.cn/doc/privacy-policy" target="_blank" rel="noopener">TapTap 隐私政策</a></td>
         </tr>
       </tbody>
     </table>
 
-    <h2>三、第三方 SDK 与分发平台说明</h2>
-    <ul>
-      <li><strong>无第三方 SDK：</strong>本应用本体<strong>未集成任何第三方统计分析、广告推送、支付或社交分享 SDK</strong>。</li>
-      <li><strong>分发与防沉迷服务说明：</strong>当您通过 TapTap 平台（包括 TapPlay 沙箱模式）下载或启动本应用时，账号验证、实名认证及未成年人防沉迷合规服务由 TapTap 平台独立提供，并受《TapTap 隐私政策》约束。我们不会且无法从 TapTap 平台获取您的身份或实名信息。</li>
-    </ul>
+    <h2>四、数据删除与未成年人保护</h2>
+    <p>本应用适龄提示为 <strong>12+</strong>，严格执行国家防沉迷规定。您可随时在游戏内「更多」中清空进度、切换账号或查阅本政策；在系统设置中清除应用数据或卸载本应用即可删除全部本地数据。</p>
 
-    <h2>四、您的权利与本地数据删除</h2>
-    <p>由于我们不在任何服务器存储您的个人信息，您可以随时在本地完全掌控您的游戏数据：</p>
-    <ul>
-      <li>在游戏内点击「更多 → 重启游戏」即可立即清空当前本地进度。</li>
-      <li>在手机系统设置中清除本应用数据或卸载本应用，即可彻底删除全部本地存档与配置。</li>
-    </ul>
-
-    <h2>五、未成年人保护</h2>
-    <p>本应用适龄提示为 <strong>12+</strong>。本应用本体不收集任何未成年人的个人信息。在 TapTap 平台分发的版本严格落实国家关于未成年人防沉迷和实名认证的相关规定（由 TapTap / TapPlay 平台统一执行）。如监护人对未成年人使用本应用有任何疑问，可通过下方方式联系我们。</p>
-
-    <h2>六、本隐私政策的更新</h2>
-    <p>如未来版本因功能调整涉及权限或数据处理方式变化，我们将提前更新本页面并标注最新生效日期。</p>
-
-    <h2>七、联系我们</h2>
-    <p>如您对本隐私政策或本应用有任何疑问、意见或建议，可通过以下方式联系我们：</p>
-    <ul>
-      <li><strong>开发者主体：</strong>斩月工作室</li>
-      <li><strong>联系邮箱：</strong><a href="mailto:yswdqz@gmail.com">yswdqz@gmail.com</a></li>
-      <li><strong>开源项目与问题反馈：</strong><a href="https://github.com/yswdqz/adarkroom-cn/issues" target="_blank" rel="noopener">https://github.com/yswdqz/adarkroom-cn/issues</a></li>
-      <li><strong>TapTap 开发者页面：</strong>在 TapTap 站内搜索「斩月工作室」或进入《A DARK ROOM》详情页评论区留言</li>
-    </ul>
-
-    <footer>
-      <p>本应用基于开源项目 A Dark Room（MPL-2.0 协议）进行简体中文补全与移动端适配。</p>
-    </footer>
+    <h2>五、联系我们</h2>
+    <p><strong>开发者：</strong>斩月工作室｜<strong>联系邮箱：</strong><a href="mailto:yswdqz@gmail.com">yswdqz@gmail.com</a></p>
   </main>
 </body>
 </html>

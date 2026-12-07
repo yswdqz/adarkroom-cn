@@ -45,6 +45,7 @@ var sound_on: bool = false
 var audio_alert_shown: bool = false
 var in_combat: bool = false
 var event_modal_open: bool = false
+var compliance_paused: bool = false
 var active_location: String = "room"
 
 # Persistent Game State
@@ -193,6 +194,8 @@ func _init_new_game_state() -> void:
 	notify("room", Loc.sentence("the fire is {0}", [Loc.t("dead")]))
 
 func _process(delta: float) -> void:
+	if compliance_paused:
+		return
 	var dt := delta * get_effective_scale()
 
 	# 1. Button cooldowns (combat buttons stay 1x when combat_normal_speed is true)

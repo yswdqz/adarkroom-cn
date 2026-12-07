@@ -48,8 +48,9 @@ var _speed_popup: PanelContainer
 var _speed_gear_btns: Dictionary = {}
 var _combat_safe_cb: CheckBox
 
-# Event modal & Toast
+# Event modal, TapTap compliance gate & Toast
 var _event_modal: EventModal
+var _taptap_gate: TapTapGate
 var _toast_panel: PanelContainer
 var _toast_lbl: Label
 var _toast_tween: Tween
@@ -180,7 +181,8 @@ func _build_ui() -> void:
 
 	bar_row.add_child(_mk_bar_btn("更多", func() -> void:
 		_speed_popup.visible = false
-		_event_modal.show_more_menu(_confirm_restart)
+		var switch_cb := Callable(_taptap_gate, "request_switch_account") if _taptap_gate.is_sdk_active() else Callable()
+		_event_modal.show_more_menu(_confirm_restart, Callable(_taptap_gate, "show_standalone_privacy"), switch_cb)
 	))
 	_speed_menu_btn = _mk_bar_btn(Loc.t("hyper."), _toggle_speed_popup)
 	bar_row.add_child(_speed_menu_btn)
@@ -202,8 +204,13 @@ func _build_ui() -> void:
 	_event_modal = EventModal.new()
 	add_child(_event_modal)
 
+	# 8b. TapTap Privacy Consent & Anti-Addiction Compliance Gate (Android SDK builds)
+	_taptap_gate = TapTapGate.new()
+	_taptap_gate.gate_passed.connect(_maybe_show_audio_prompt)
+	add_child(_taptap_gate)
+
 	# Block underlying scroll containers whenever overlays/modals cover them
-	var overlays: Array[Control] = [_event_modal, _speed_popup, _space_view]
+	var overlays: Array[Control] = [_taptap_gate, _event_modal, _speed_popup, _space_view]
 	_notif_scroll.blocked_by = overlays
 	_tab_scroll.blocked_by = overlays
 	_content_scroll.blocked_by = overlays
@@ -336,7 +343,7 @@ func _apply_safe_area() -> void:
 func _check_startup_modals() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	_maybe_show_audio_prompt()
+	_taptap_gate.start_gate()
 
 func _maybe_show_audio_prompt() -> void:
 	if GameState.audio_alert_shown:
@@ -441,6 +448,7 @@ func _apply_dark_mode(dark: bool) -> void:
 	_ship_view.apply_theme(dark)
 	_stores_panel.apply_theme(dark)
 	_event_modal.apply_theme(dark)
+	_taptap_gate.apply_theme(dark)
 	_last_tab_sig = ""
 	_style_notification_fade()
 	_refresh_all()
@@ -510,12 +518,9 @@ func _rebuild_tabs() -> void:
 		b.custom_minimum_size = Vector2(0, 40)
 		b.add_theme_font_size_override("font_size", 18)
 		if is_sel:
-			b.add_theme_stylebox_override("normal", ThemeMgr.make_box(c["active_bg"], c["border"], 1, 3, 12, 6))
-			b.add_theme_color_override("font_color", c["active_fg"])
-			b.add_theme_color_override("font_hover_color", c["active_fg"])
+			ThemeMgr.style_inverted_button(b, GameState.dark_mode, 12, 6, 3)
 		else:
-			b.add_theme_stylebox_override("normal", ThemeMgr.make_box(c["panel_bg"], c["border_subtle"], 1, 3, 12, 6))
-			b.add_theme_color_override("font_color", c["fg"])
+			ThemeMgr.style_normal_button(b, GameState.dark_mode, c["border_subtle"], 12, 6, 3)
 		b.pressed.connect(func() -> void:
 			_content_scroll.reset_scroll()
 			GameState.set_active_location(loc_id)
@@ -531,13 +536,9 @@ func _update_speed_ui() -> void:
 		var b: Button = _speed_gear_btns[mult]
 		var is_active := (mult == s)
 		if is_active:
-			b.add_theme_stylebox_override("normal", ThemeMgr.make_box(c["active_bg"], c["border"], 1, 2, 4, 6))
-			b.add_theme_color_override("font_color", c["active_fg"])
-			b.add_theme_color_override("font_hover_color", c["active_fg"])
+			ThemeMgr.style_inverted_button(b, GameState.dark_mode, 4, 6, 2)
 		else:
-			b.add_theme_stylebox_override("normal", ThemeMgr.make_box(c["panel_bg"], c["border"], 1, 2, 4, 6))
-			b.add_theme_color_override("font_color", c["fg"])
-			b.add_theme_color_override("font_hover_color", c["fg"])
+			ThemeMgr.style_normal_button(b, GameState.dark_mode, c["border"], 4, 6, 2)
 	if _combat_safe_cb:
 		_combat_safe_cb.set_pressed_no_signal(GameState.combat_normal_speed)
 
@@ -556,9 +557,13 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if what == NOTIFICATION_WM_CLOSE_REQUEST:
 			GameState.save_game()
+			if _taptap_gate:
+				_taptap_gate.shutdown_sdk()
 			get_tree().quit()
 			return
 		# Android Back button handling
+		if _taptap_gate and _taptap_gate.try_handle_back():
+			return
 		if _speed_popup.visible:
 			_speed_popup.visible = false
 			return
@@ -572,6 +577,8 @@ func _notification(what: int) -> void:
 		var now := Time.get_ticks_msec()
 		if now - _last_back_ms < 2000:
 			GameState.save_game()
+			if _taptap_gate:
+				_taptap_gate.shutdown_sdk()
 			get_tree().quit()
 		else:
 			_last_back_ms = now
