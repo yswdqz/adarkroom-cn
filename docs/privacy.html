@@ -93,8 +93,12 @@
     <p>本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，您的游戏进度与设置仅保存在设备本地。</p>
     <ul>
       <li><strong>收集目的：</strong>为依法落实国家关于未成年人网络游戏实名认证与防沉迷的相关规定，完成 TapTap 账号授权登录、实名认证状态校验、未成年人防沉迷时段与时长管理、接口安全校验及反作弊风控。</li>
-      <li><strong>收集方式：</strong>仅在您首次启动本应用并在隐私政策弹窗中明示点击「同意并继续」后，由本应用及所集成的 <strong>TapTap SDK（TapSDK）</strong> 自动采集，并通过加密网络传输至 TapTap 合规服务端。在您同意本政策前，本应用不会初始化 SDK，也不会收集或传输任何个人信息。</li>
-      <li><strong>收集范围：</strong>设备标识信息（包括 <strong>OAID（开放匿名设备标识符）</strong>、<strong>GAID（Google 广告标识符 / Google Advertising ID）</strong>、<strong>Android ID（AndroidID）</strong> 及 TapSDK 生成的匿名设备标识）、基础设备与硬件参数（设备厂商、型号、操作系统版本、CPU 架构、内存与存储容量、屏幕分辨率、系统语言与时区）、网络与运营商信息（网络连接状态、网络类型、运营商信息、IP 地址）、应用与账号信息（当前应用包名/版本号/签名信息、TapTap 客户端安装状态与版本号、TapTap 匿名账号标识 <code>openId</code>/<code>unionId</code> 及防沉迷核验状态）。仅在您主动使用存档导出/导入功能时读写系统剪切板。我们不收集、不存储您的真实姓名或身份证件信息。</li>
+      <li><strong>收集方式：</strong>仅在您首次启动本应用并在隐私政策弹窗中明示点击「同意并继续」后，方会初始化 <strong>TapTap SDK（TapSDK）</strong>。其中设备与网络参数由 SDK 自动采集，<strong>电话/手机号码、验证码、电子邮箱、账号密码、真实姓名与身份证件号码等输入型个人信息</strong>仅在您进入 TapTap 登录或实名认证页面时由您主动填写并通过加密网络传输至 TapTap 合规服务端。在您同意本政策前，本应用不会初始化 SDK，也不会收集或传输任何个人信息。</li>
+      <li><strong>收集范围：</strong>
+        <br />1. <strong>用户主动输入的个人信息（输入型个人信息）：</strong>在您使用 TapTap 账号登录（含网页登录）或实名认证时主动填写的<strong>电话（手机号码）</strong>、短信验证码、电子邮箱、账号与密码，以及（当您的账号尚未实名时）依法用于国家未成年人防沉迷核验的<strong>真实姓名</strong>与<strong>有效身份证件号码（身份证号）</strong>。上述输入型信息仅由 TapTap 及国家实名认证系统加密核验，斩月工作室不留存您的手机号码、真实姓名或身份证件号码明文；
+        <br />2. <strong>设备与系统信息：</strong>设备标识信息（包括 <strong>OAID（开放匿名设备标识符）</strong>、<strong>GAID（Google 广告标识符 / Google Advertising ID）</strong>、<strong>Android ID（AndroidID）</strong> 及 TapSDK 生成的匿名设备标识）、基础设备与硬件参数（设备厂商、型号、操作系统版本、CPU 架构、内存与存储容量、屏幕分辨率、系统语言与时区）；
+        <br />3. <strong>网络、应用与账号状态：</strong>网络连接状态、网络类型、运营商信息、IP 地址、当前应用包名/版本号/签名信息、TapTap 客户端安装状态与版本号、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验状态。仅在您主动使用存档导出/导入功能时读写系统剪切板。
+      </li>
     </ul>
 
     <h2>二、系统权限说明</h2>
@@ -115,15 +119,15 @@
         <tr>
           <td>TapTap SDK（TapSDK，包含 <code>tap-core</code>、<code>tap-login</code>、<code>tap-compliance</code>）</td>
           <td>易玩（上海）网络科技有限公司</td>
-          <td>用于 TapTap 账号授权登录、实名认证、未成年人防沉迷时段与时长管理、接口安全校验及风控；仅在用户明示同意隐私政策后自动采集并加密传输</td>
-          <td><strong>OAID（开放匿名设备标识符）</strong>、<strong>GAID（Google 广告标识符 / Google Advertising ID）</strong>、<strong>Android ID（AndroidID）</strong>、TapSDK 匿名设备标识、设备厂商与型号、操作系统版本、CPU/内存/存储/屏幕等基础设备参数、系统语言与时区、网络状态与网络类型、运营商信息、IP 地址、当前应用包名/版本号/签名信息、TapTap 客户端安装状态与版本号、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验结果</td>
+          <td>用于 TapTap 账号授权登录（含客户端/网页登录）、实名认证、未成年人防沉迷时段与时长管理、接口安全校验及风控；仅在用户明示同意隐私政策后，通过用户主动输入及 SDK 自动采集并加密传输</td>
+          <td><strong>用户主动输入信息：</strong><strong>电话（手机号码）</strong>、短信验证码、电子邮箱、账号与密码、<strong>真实姓名与身份证件号码</strong>（未实名账号校验时）；<br /><strong>自动采集信息：</strong><strong>OAID（开放匿名设备标识符）</strong>、<strong>GAID（Google 广告标识符 / Google Advertising ID）</strong>、<strong>Android ID（AndroidID）</strong>、TapSDK 匿名设备标识、设备厂商与型号、操作系统版本、CPU/内存/存储/屏幕等基础设备参数、系统语言与时区、网络状态与网络类型、运营商信息、IP 地址、当前应用包名/版本号/签名信息、TapTap 客户端安装状态与版本号、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验结果</td>
           <td><a href="https://www.taptap.cn/doc/privacy-policy" target="_blank" rel="noopener">TapTap 隐私政策</a></td>
         </tr>
       </tbody>
     </table>
 
-    <h2>四、数据删除与未成年人保护</h2>
-    <p>本应用适龄提示为 <strong>12+</strong>，严格执行国家防沉迷规定。您可随时在游戏内「更多」中清空进度、切换账号或查阅本政策；在系统设置中清除应用数据或卸载本应用即可删除全部本地数据。</p>
+    <h2>四、数据删除、账号注销与未成年人保护</h2>
+    <p>本应用适龄提示为 <strong>12+</strong>，严格执行国家防沉迷规定。您可随时在游戏内「更多」中清空本地进度、切换账号或查阅本政策；在系统设置中清除应用数据或卸载本应用即可删除全部本地数据；如需撤回本游戏授权或注销 TapTap 账号，可在 TapTap 客户端/官网账户设置中操作，或通过下方联系邮箱申请协助处理。</p>
 
     <h2>五、联系我们</h2>
     <p><strong>开发者：</strong>斩月工作室｜<strong>联系邮箱：</strong><a href="mailto:yswdqz@gmail.com">yswdqz@gmail.com</a></p>
