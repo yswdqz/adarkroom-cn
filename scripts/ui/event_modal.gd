@@ -1200,7 +1200,7 @@ func show_more_menu(on_restart: Callable) -> void:
 	_body_box.add_child(save_btn)
 
 	var about_btn := Button.new()
-	about_btn.text = "关于《小黑屋》"
+	about_btn.text = "关于《A DARK ROOM》"
 	about_btn.custom_minimum_size = Vector2(0, 48)
 	about_btn.add_theme_font_size_override("font_size", 17)
 	about_btn.pressed.connect(func() -> void: show_about_modal())
@@ -1232,9 +1232,9 @@ func show_more_menu(on_restart: Callable) -> void:
 
 func show_about_modal() -> void:
 	show_confirm(
-		"关于《小黑屋》",
+		"关于《A DARK ROOM》",
 		[
-			"《小黑屋》(A Dark Room) 原作由 Michael Townsend 及 Doublespeak Games 社区贡献者开发。",
+			"《A DARK ROOM》原作由 Michael Townsend 及 Doublespeak Games 社区贡献者开发。",
 			"本版本基于官方开源项目（MPL-2.0 协议）制作，完整还原原作剧情与内容，补全并修复简体中文翻译，针对移动端做了触控适配，并额外添加了时间加速功能。",
 			"MPL-2.0 开源源码获取：\n本版本源码：https://github.com/yswdqz/adarkroom-cn\n上游原作：https://github.com/doublespeakgames/adarkroom\n字体采用 SIL OFL 1.1 开源字体（霞鹜文楷 Lite / JetBrains Mono）。"
 		],

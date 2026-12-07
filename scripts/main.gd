@@ -5,7 +5,7 @@
 
 extends Control
 
-## Root UI Shell for A Dark Room (小黑屋 Godot 4.7 Edition)
+## Root UI Shell for A DARK ROOM (Godot 4.7 Edition)
 ## Coordinates safe area insets, top story feed, location tabs, location views,
 ## WorldView, SpaceView, EventModal, Multi-Gear Time Accelerator, Dark Mode,
 ## and Android Back-key double-tap exit protection.
@@ -575,4 +575,4 @@ func _notification(what: int) -> void:
 			get_tree().quit()
 		else:
 			_last_back_ms = now
-			_show_toast("再按一次返回键退出小黑屋")
+			_show_toast("再按一次返回键退出 A DARK ROOM")
