@@ -43,7 +43,6 @@ var combat_normal_speed: bool = true
 var dark_mode: bool = false
 var sound_on: bool = false
 var audio_alert_shown: bool = false
-var privacy_accepted: bool = false
 var in_combat: bool = false
 var event_modal_open: bool = false
 var active_location: String = "room"
@@ -1421,7 +1420,6 @@ func serialize_state() -> Dictionary:
 			"dark_mode": dark_mode,
 			"sound_on": sound_on,
 			"audio_alert_shown": audio_alert_shown,
-			"privacy_accepted": privacy_accepted,
 		},
 		"fire_level": fire_level,
 		"temp_level": temp_level,
@@ -1462,7 +1460,6 @@ func apply_serialized_state(d: Dictionary) -> void:
 	dark_mode = bool(cfg.get("dark_mode", false))
 	sound_on = bool(cfg.get("sound_on", false))
 	audio_alert_shown = bool(cfg.get("audio_alert_shown", false))
-	privacy_accepted = bool(cfg.get("privacy_accepted", false))
 
 	fire_level = int(d.get("fire_level", 0))
 	temp_level = int(d.get("temp_level", 0))
@@ -1562,13 +1559,11 @@ func import_save_base64(b64: String) -> bool:
 func restart_game() -> void:
 	var keep_dark := dark_mode
 	var keep_sound := sound_on
-	var keep_privacy := privacy_accepted
 	var keep_scale := time_scale
 	var keep_combat_safe := combat_normal_speed
 	_init_new_game_state()
 	dark_mode = keep_dark
 	sound_on = keep_sound
-	privacy_accepted = keep_privacy
 	time_scale = keep_scale
 	combat_normal_speed = keep_combat_safe
 	audio_alert_shown = true

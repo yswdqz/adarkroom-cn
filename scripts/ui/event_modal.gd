@@ -14,7 +14,7 @@ extends Control
 ##    - shield (kinetic heal-on-hit), energised (4x strike), enraged (0.5s flurry for 4s),
 ##      meditation (5s damage absorption & reflection), venomous (1s DoT after HP<=40),
 ##      explosion (3s detonation on death), immortal_cycle boss AI
-## 3. Utility Modals (Save Export/Import, Restart, LiftOff, Audio, Privacy, About)
+## 3. Utility Modals (Save Export/Import, Restart, LiftOff, Audio, About)
 
 signal modal_closed
 
@@ -1189,23 +1189,3 @@ func show_about_modal() -> void:
 		"",
 		func() -> void: pass
 	)
-
-func show_privacy_modal(on_accept: Callable) -> void:
-	show_confirm(
-		"隐私政策与离线说明",
-		[
-			"欢迎游玩《小黑屋》。",
-			"1. 本应用为纯离线单机游戏，不申请网络权限、定位权限、通讯录或存储读取权限。",
-			"2. 游戏存档仅保存在您手机本地应用沙盒目录中，不会向任何服务器上传任何个人信息。",
-			"3. 点击「同意并开始」即表示您知悉并接受以上说明。"
-		],
-		"同意并开始",
-		"退出应用",
-		func() -> void:
-			GameState.privacy_accepted = true
-			GameState.save_game()
-			on_accept.call(),
-		func() -> void:
-			get_tree().quit()
-	)
-	_utility_closable = false

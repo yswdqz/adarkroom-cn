@@ -68,7 +68,7 @@ func _ready() -> void:
 	_rebuild_notifications()
 	_refresh_all()
 
-	# First-launch Privacy Policy (for TapTap compliance) & Audio prompt
+	# Audio prompt on first launch (matches upstream A Dark Room)
 	call_deferred("_check_startup_modals")
 
 func _build_ui() -> void:
@@ -335,10 +335,7 @@ func _apply_safe_area() -> void:
 func _check_startup_modals() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	if not GameState.privacy_accepted:
-		_event_modal.show_privacy_modal(func() -> void: _maybe_show_audio_prompt())
-	else:
-		_maybe_show_audio_prompt()
+	_maybe_show_audio_prompt()
 
 func _maybe_show_audio_prompt() -> void:
 	if GameState.audio_alert_shown:
