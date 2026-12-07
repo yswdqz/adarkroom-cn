@@ -10,6 +10,7 @@ import com.taptap.sdk.compliance.TapTapCompliance
 import com.taptap.sdk.compliance.TapTapComplianceCallback
 import com.taptap.sdk.compliance.constants.ComplianceMessage
 import com.taptap.sdk.compliance.option.TapTapComplianceOptions
+import com.taptap.sdk.core.TapTapEventOptions
 import com.taptap.sdk.core.TapTapRegion
 import com.taptap.sdk.core.TapTapSdk
 import com.taptap.sdk.core.TapTapSdkOptions
@@ -237,7 +238,12 @@ class TapTapCompliancePlugin(godot: Godot) : GodotPlugin(godot) {
                 true,  // showSwitchAccount
                 false  // useAgeRange
             )
-            TapTapSdk.init(act.applicationContext, sdkOptions, complianceOptions)
+            val eventOptions = TapTapEventOptions.builder()
+                .enableTapTapEvent(false)
+                .disableAutoLogDeviceLogin(true)
+                .disableReflectionOAID(true)
+                .build()
+            TapTapSdk.init(act.applicationContext, sdkOptions, complianceOptions, eventOptions)
         } catch (t: Throwable) {
             sdkInitStarted = false
             sdkInitSucceeded = false
