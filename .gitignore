@@ -18,6 +18,9 @@ build/
 *secret*
 *credentials*
 
+# Local TapTap CLI working assets
+.taptap/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
