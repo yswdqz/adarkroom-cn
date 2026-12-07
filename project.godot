@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="小黑屋"
-config/description="极简文字生存冒险游戏（基于 A Dark Room MPL-2.0 开源协议 Godot 重制中文加速版）"
+config/description="极简文字生存冒险游戏（基于 A Dark Room MPL-2.0 开源协议，Godot 移植版）"
 config/version="1.5.1"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

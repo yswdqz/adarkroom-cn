@@ -1182,8 +1182,7 @@ func show_about_modal() -> void:
 		"关于《小黑屋》",
 		[
 			"《小黑屋》(A Dark Room) 原作由 Michael Townsend 及 Doublespeak Games 社区贡献者开发。",
-			"本版本基于官方开源项目（MPL-2.0 协议）使用 Godot 4.7 原生完整重制，1:1 还原全部 273 个原作剧情与地标探索场景、敌方特殊技能、计分与二周目声望系统。",
-			"移动端优化：全简体中文补全、竖屏触控滑动与大地图方向键、多档时间加速器（1x~16x + 战斗自动原速）、日夜主题切换与剪贴板存档导入导出。",
+			"本版本基于官方开源项目（MPL-2.0 协议）使用 Godot 移植，完整还原原作内容与简体中文，针对移动端做了触控适配，并额外添加了时间加速功能。",
 			"MPL-2.0 开源源码获取：\n本版本源码：https://github.com/yswdqz/adarkroom-godot\n上游原作：https://github.com/doublespeakgames/adarkroom\n字体采用 SIL OFL 1.1 开源字体（霞鹜文楷 Lite / JetBrains Mono）。"
 		],
 		Loc.t("close"),
@@ -1195,7 +1194,7 @@ func show_privacy_modal(on_accept: Callable) -> void:
 	show_confirm(
 		"隐私政策与离线说明",
 		[
-			"欢迎游玩《小黑屋》（Godot 中文加速版）。",
+			"欢迎游玩《小黑屋》。",
 			"1. 本应用为纯离线单机游戏，不申请网络权限、定位权限、通讯录或存储读取权限。",
 			"2. 游戏存档仅保存在您手机本地应用沙盒目录中，不会向任何服务器上传任何个人信息。",
 			"3. 点击「同意并开始」即表示您知悉并接受以上说明。"
