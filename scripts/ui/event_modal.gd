@@ -1177,6 +1177,59 @@ func show_save_modal() -> void:
 	GameState.event_modal_open = true
 	visible = true
 
+func show_more_menu(on_restart: Callable) -> void:
+	_reset_combat_timers()
+	_clear_content()
+	_adjust_card_size()
+	_utility_closable = true
+	_title_lbl.text = "更多"
+
+	var c := ThemeMgr.colors(GameState.dark_mode)
+	var note := Label.new()
+	note.text = "游戏进度会实时自动保存，无需手动存档。"
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 14)
+	note.add_theme_color_override("font_color", c["muted"])
+	_body_box.add_child(note)
+
+	var save_btn := Button.new()
+	save_btn.text = "存档备份（导出 / 导入）"
+	save_btn.custom_minimum_size = Vector2(0, 48)
+	save_btn.add_theme_font_size_override("font_size", 17)
+	save_btn.pressed.connect(func() -> void: show_save_modal())
+	_body_box.add_child(save_btn)
+
+	var about_btn := Button.new()
+	about_btn.text = "关于《小黑屋》"
+	about_btn.custom_minimum_size = Vector2(0, 48)
+	about_btn.add_theme_font_size_override("font_size", 17)
+	about_btn.pressed.connect(func() -> void: show_about_modal())
+	_body_box.add_child(about_btn)
+
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 10)
+	_body_box.add_child(spacer)
+	_body_box.add_child(HSeparator.new())
+
+	var danger_col := Color("#e57373") if GameState.dark_mode else Color("#b91c1c")
+	var restart_btn := Button.new()
+	restart_btn.text = "重启游戏（清空当前进度）"
+	restart_btn.custom_minimum_size = Vector2(0, 46)
+	restart_btn.add_theme_font_size_override("font_size", 16)
+	restart_btn.add_theme_color_override("font_color", danger_col)
+	restart_btn.add_theme_color_override("font_hover_color", danger_col)
+	restart_btn.add_theme_color_override("font_pressed_color", danger_col)
+	restart_btn.add_theme_stylebox_override("normal", ThemeMgr.make_box(c["panel_bg"], danger_col, 1, 3, 10, 8))
+	restart_btn.pressed.connect(func() -> void: on_restart.call())
+	_body_box.add_child(restart_btn)
+
+	var close_btn := CooldownButton.new(Loc.t("close"))
+	close_btn.pressed.connect(close_modal)
+	_btn_grid.add_child(close_btn)
+
+	GameState.event_modal_open = true
+	visible = true
+
 func show_about_modal() -> void:
 	show_confirm(
 		"关于《小黑屋》",

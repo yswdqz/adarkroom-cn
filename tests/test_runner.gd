@@ -456,6 +456,12 @@ func _run_all() -> bool:
 	_assert_true(notif_sc.scroll_vertical > 10, "notif_drag_scrolls_logs")
 	_assert_eq(inst._notif_expanded, exp_before, "notif_drag_does_not_toggle_expand")
 
+	# 4d3. More menu modal check (Save / About / Restart tucked safely inside More)
+	modal.show_more_menu(inst._confirm_restart)
+	_assert_true(modal.is_open() and gs.event_modal_open, "more_menu_opens")
+	_assert_true(modal.try_back_close(), "more_menu_back_closes")
+	_assert_true(not modal.is_open(), "more_menu_closed")
+
 	# 4e. Space Ascent & Victory + Prestige persistence
 	gs.add_store("fleet beacon", 1)
 	gs.ship_hull = 5

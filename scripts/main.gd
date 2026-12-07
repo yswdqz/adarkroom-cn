@@ -178,9 +178,10 @@ func _build_ui() -> void:
 	bar_row.add_theme_constant_override("separation", 2)
 	_bottom_bar.add_child(bar_row)
 
-	bar_row.add_child(_mk_bar_btn("关于", func() -> void: _event_modal.show_about_modal()))
-	bar_row.add_child(_mk_bar_btn(Loc.t("restart."), _confirm_restart))
-	bar_row.add_child(_mk_bar_btn(Loc.t("save."), func() -> void: _event_modal.show_save_modal()))
+	bar_row.add_child(_mk_bar_btn("更多", func() -> void:
+		_speed_popup.visible = false
+		_event_modal.show_more_menu(_confirm_restart)
+	))
 	_speed_menu_btn = _mk_bar_btn(Loc.t("hyper."), _toggle_speed_popup)
 	bar_row.add_child(_speed_menu_btn)
 	_dark_menu_btn = _mk_bar_btn(Loc.t("lights off."), func() -> void: GameState.set_dark_mode(not GameState.dark_mode))
@@ -361,9 +362,10 @@ func _confirm_restart() -> void:
 	_speed_popup.visible = false
 	_event_modal.show_confirm(
 		Loc.t("Restart?"),
-		[Loc.t("restart the game?")],
-		Loc.t("yes"),
-		Loc.t("no"),
+		["确定要重新开始吗？当前进度将被清空，无法撤销。"],
+		"取消",
+		"确认重启",
+		func() -> void: pass,
 		func() -> void: GameState.restart_game()
 	)
 
