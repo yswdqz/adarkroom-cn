@@ -34,7 +34,7 @@
       font-size: 15px;
     }
     main {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -61,6 +61,8 @@
       font-size: 17px;
     }
     p { margin: 10px 0; }
+    ul { margin: 8px 0 12px; padding-left: 20px; }
+    li { margin: 6px 0; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -84,32 +86,37 @@
     <div class="meta">
       <p><strong>应用名称：</strong>A DARK ROOM（包名：<code>com.adarkroom.godot.cn</code>）</p>
       <p><strong>开发者：</strong>斩月工作室</p>
-      <p><strong>更新与生效日期：</strong>2026 年 12 月 7 日</p>
+      <p><strong>更新与生效日期：</strong>2026 年 12 月 8 日</p>
     </div>
 
-    <h2>一、信息收集与使用</h2>
-    <p>本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，游戏进度与设置仅保存在您的设备本地。为落实国家关于未成年人网络游戏实名认证与防沉迷的相关规定，本应用接入 TapTap 登录与合规认证服务，仅在您同意本政策后启用；我们不收集、不存储您的真实姓名或身份证件信息。</p>
+    <h2>一、个人信息收集的目的、方式与范围</h2>
+    <p>本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，您的游戏进度与设置仅保存在设备本地。</p>
+    <ul>
+      <li><strong>收集目的：</strong>为依法落实国家关于未成年人网络游戏实名认证与防沉迷的相关规定，完成 TapTap 账号授权登录、实名认证状态校验、未成年人防沉迷时段与时长管理、接口安全校验及反作弊风控。</li>
+      <li><strong>收集方式：</strong>仅在您首次启动本应用并在隐私政策弹窗中明示点击「同意并继续」后，由本应用及所集成的 <strong>TapTap SDK（TapSDK）</strong> 自动采集，并通过加密网络传输至 TapTap 合规服务端。在您同意本政策前，本应用不会初始化 SDK，也不会收集或传输任何个人信息。</li>
+      <li><strong>收集范围：</strong>设备标识信息（包括 <strong>OAID（开放匿名设备标识符）</strong>、<strong>Android ID（AndroidID）</strong>）、基础设备与系统参数（设备厂商、型号、操作系统版本、CPU/内存/屏幕等硬件与系统参数）、网络状态信息、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验状态。我们不收集、不存储您的真实姓名或身份证件信息。</li>
+    </ul>
 
     <h2>二、系统权限说明</h2>
-    <p>本应用仅申请基础网络权限（<code>INTERNET</code> 访问网络、<code>ACCESS_NETWORK_STATE</code> 查看网络状态），用于在您同意本政策后完成 TapTap 登录与实名防沉迷核验。</p>
+    <p>本应用仅申请基础网络权限（<code>INTERNET</code> 访问网络、<code>ACCESS_NETWORK_STATE</code> 查看网络状态），仅用于在您同意本政策后完成 TapTap 登录与实名防沉迷核验。</p>
 
-    <h2>三、第三方 SDK 清单</h2>
+    <h2>三、第三方 SDK 共享与收集使用规则</h2>
     <table>
       <thead>
         <tr>
           <th>SDK 名称</th>
           <th>提供方</th>
-          <th>用途</th>
-          <th>涉及信息</th>
+          <th>收集目的与方式</th>
+          <th>收集的个人信息类型与范围</th>
           <th>隐私政策</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>TapTap SDK（<code>tap-core</code>、<code>tap-login</code>、<code>tap-compliance</code>）</td>
+          <td>TapTap SDK（TapSDK，包含 <code>tap-core</code>、<code>tap-login</code>、<code>tap-compliance</code>）</td>
           <td>易玩（上海）网络科技有限公司</td>
-          <td>TapTap 账号登录、实名认证与未成年人防沉迷核验</td>
-          <td>网络状态、基础设备与系统参数、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验状态</td>
+          <td>用于 TapTap 账号授权登录、实名认证、未成年人防沉迷时段与时长管理、接口安全校验及风控；仅在用户明示同意隐私政策后自动采集并加密传输</td>
+          <td><strong>OAID（开放匿名设备标识符）</strong>、<strong>Android ID（AndroidID）</strong>、设备厂商与型号、操作系统版本、CPU/内存/屏幕等基础设备参数、网络状态信息、TapTap 客户端安装状态、TapTap 匿名账号标识（<code>openId</code>/<code>unionId</code>）及防沉迷核验结果</td>
           <td><a href="https://www.taptap.cn/doc/privacy-policy" target="_blank" rel="noopener">TapTap 隐私政策</a></td>
         </tr>
       </tbody>

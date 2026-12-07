@@ -8,7 +8,7 @@ config_version=5
 
 config/name="A DARK ROOM"
 config/description="极简文字生存冒险游戏《A DARK ROOM》（简体中文修复版，MPL-2.0）"
-config/version="1.5.4"
+config/version="1.5.5"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icons/icon.png"

@@ -18,7 +18,7 @@ extends Control
 signal gate_passed
 
 const PRIVACY_FILE := "user://privacy_consent.json"
-const PRIVACY_VERSION := 1
+const PRIVACY_VERSION := 2
 const PRIVACY_URL := "https://yswdqz.github.io/adarkroom-cn/privacy.html"
 const PLUGIN_NAME := "TapTapCompliancePlugin"
 
@@ -282,12 +282,13 @@ func _add_btn(txt: String, cb: Callable, primary: bool = false) -> Button:
 
 func _show_privacy_consent_card() -> void:
 	_last_card_mode = "privacy"
-	_adjust_card_width(185.0)
+	_adjust_card_width(250.0)
 	_clear_card()
 	_title_lbl.text = "隐私政策提示"
 
-	_add_paragraph("欢迎游玩《A DARK ROOM》。进入游戏前，请阅读并同意《隐私政策》。")
-	_add_paragraph("本游戏免费、无广告、无内购，游戏进度仅保存在本机。依据国家防沉迷规定，需通过 TapTap 登录完成实名核验；在您点击「同意并继续」前，不会发起任何联网或信息收集。", 14, true)
+	_add_paragraph("欢迎游玩《A DARK ROOM》。进入游戏前，请仔细阅读并同意《隐私政策》。")
+	_add_paragraph("本游戏免费、无广告、无内购，存档仅保存在本机。为完成 TapTap 账号登录、实名认证、未成年人防沉迷核验及安全风控，经您点击「同意并继续」后，本应用及集成的 TapTap SDK（TapSDK）将使用基础网络权限，收集并读取设备标识信息（包括 OAID、Android ID / AndroidID）、设备型号与系统参数及网络状态。", 14)
+	_add_paragraph("在您点击「同意并继续」前，不会发起任何联网或信息收集。", 13, true)
 
 	_add_btn("同意并继续", func() -> void:
 		_save_privacy_accepted()
@@ -343,14 +344,14 @@ func _restore_last_gate_card() -> void:
 
 func _render_full_privacy_policy(standalone: bool) -> void:
 	var vp := get_viewport_rect().size
-	_adjust_card_width(clampf(vp.y * 0.48, 250.0, 410.0))
+	_adjust_card_width(clampf(vp.y * 0.48, 260.0, 420.0))
 	_clear_card()
 	_title_lbl.text = "《A DARK ROOM》隐私政策"
 
-	_add_paragraph("开发者：斩月工作室｜包名：com.adarkroom.godot.cn\n更新与生效日期：2026 年 12 月 7 日", 14, true)
-	_add_paragraph("一、信息收集与使用\n本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，游戏进度与设置仅保存在您的设备本地。为落实国家未成年人实名认证与防沉迷规定，本应用接入 TapTap 登录与合规认证服务，仅在您同意本政策后启用；我们不收集、不存储您的真实姓名或身份证件信息。")
-	_add_paragraph("二、系统权限说明\n本应用仅申请基础网络权限（访问网络、查看网络状态），用于在您同意本政策后完成 TapTap 登录与实名防沉迷核验。")
-	_add_paragraph("三、第三方 SDK 清单\n• SDK 名称：TapTap SDK（tap-core、tap-login、tap-compliance）\n• 提供方：易玩（上海）网络科技有限公司\n• 用途：TapTap 账号登录、实名认证与未成年人防沉迷核验\n• 涉及信息：网络状态、基础设备与系统参数、TapTap 匿名账号标识（openId/unionId）及防沉迷核验状态\n• 隐私政策：https://www.taptap.cn/doc/privacy-policy")
+	_add_paragraph("开发者：斩月工作室｜包名：com.adarkroom.godot.cn\n更新与生效日期：2026 年 12 月 8 日", 14, true)
+	_add_paragraph("一、个人信息收集的目的、方式与范围\n本应用为免费单机文字游戏，无广告、无内购，不设开发者自建服务器，游戏进度与设置仅保存在您的设备本地。\n• 收集目的：为依法落实国家未成年人网络游戏实名认证与防沉迷要求，完成 TapTap 账号登录、实名与防沉迷核验、接口安全校验与风控。\n• 收集方式：仅在您首次启动并明确点击「同意并继续」后，由本应用及所集成的 TapTap SDK（TapSDK）自动采集并通过加密网络传输至 TapTap 合规服务。\n• 收集范围：OAID（开放匿名设备标识符）、Android ID（AndroidID）、基础设备与系统参数（设备厂商、型号、操作系统版本、屏幕与硬件参数）、网络状态信息、TapTap 匿名账号标识（openId/unionId）及防沉迷核验状态。我们不收集、不存储您的真实姓名或身份证件信息。")
+	_add_paragraph("二、系统权限说明\n本应用仅申请基础网络权限（INTERNET 访问网络、ACCESS_NETWORK_STATE 查看网络状态），仅用于在您同意本政策后完成 TapTap 登录与实名防沉迷核验。")
+	_add_paragraph("三、第三方 SDK 共享与收集使用规则\n• SDK 名称：TapTap SDK（TapSDK，含 tap-core、tap-login、tap-compliance）\n• 提供方：易玩（上海）网络科技有限公司\n• 收集目的：TapTap 账号授权登录、实名认证、未成年人防沉迷时段与时长管理、接口安全校验及风控\n• 收集方式：经您明示同意本隐私政策后，由 SDK 自动采集并通过加密网络传输\n• 收集信息范围：OAID（开放匿名设备标识符）、Android ID（AndroidID）、设备型号与操作系统版本、CPU/内存/屏幕等基础设备参数、网络状态信息、TapTap 客户端安装状态、TapTap 匿名账号标识（openId/unionId）及防沉迷核验结果\n• 隐私政策：https://www.taptap.cn/doc/privacy-policy")
 	_add_paragraph("四、数据删除与未成年人保护\n本应用适龄提示为 12+，严格执行国家防沉迷规定。您可随时在「更多」中清空进度、切换账号或查阅本政策；在系统设置中清除应用数据或卸载即可删除全部本地数据。")
 	_add_paragraph("五、联系我们\n开发者：斩月工作室｜联系邮箱：yswdqz@gmail.com", 14, true)
 
