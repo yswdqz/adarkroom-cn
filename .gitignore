@@ -1,0 +1,25 @@
+# Godot 4 cache & local editor metadata
+.godot/
+*.translation
+
+# Build outputs & packages
+build/
+*.apk
+*.aab
+*.pck
+*.idsig
+*.log
+
+# Signing keys & local secrets (NEVER commit!)
+*.keystore
+*.jks
+*.p12
+*.pem
+*secret*
+*credentials*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

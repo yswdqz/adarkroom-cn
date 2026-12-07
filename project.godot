@@ -1,0 +1,47 @@
+; Engine configuration file.
+; Best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="小黑屋"
+config/description="极简文字生存冒险游戏（基于 A Dark Room MPL-2.0 开源协议 Godot 重制中文加速版）"
+config/version="1.5.1"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/icons/icon.png"
+
+[autoload]
+
+Loc="*res://scripts/loc.gd"
+AudioMgr="*res://scripts/audio_mgr.gd"
+GameData="*res://scripts/game_data.gd"
+GameState="*res://scripts/game_state.gd"
+EventDb="*res://scripts/event_db.gd"
+
+[display]
+
+window/size/viewport_width=540
+window/size/viewport_height=960
+window/size/window_width_override=450
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+theme/custom_font="res://assets/fonts/LXGWWenKaiLite-Regular.ttf"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(1, 1, 1, 1)
