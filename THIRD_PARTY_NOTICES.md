@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-This project (`adarkroom-godot`) incorporates or derives from the following open-source works:
+This project (`adarkroom-cn`) incorporates or derives from the following open-source works:
 
 ---
 
